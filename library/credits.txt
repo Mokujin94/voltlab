@@ -1,0 +1,25 @@
+VoltLab – библиотеки для макетирования
+
+Координаты выводов и размеры извлечены из макетных видов Fritzing. Изображения преобразованы из SVG в WebP. Изменённые материалы в этом каталоге распространяются на условиях соответствующих лицензий оригиналов. Поля author, vendor и filename в parts.json указывают авторство и исходный файл каждой детали.
+
+Fritzing и участники проекта. CC BY-SA 3.0
+https://github.com/fritzing/fritzing-parts/tree/27535f2fd02097be9bed229b75aa8e9be282a4a0
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Adafruit Industries и участники проекта. CC BY-SA 3.0
+https://github.com/adafruit/Fritzing-Library/tree/177b43989c4e827ac2f1cb4581ed4ea3efc07ac6
+https://creativecommons.org/licenses/by-sa/3.0/
+
+SparkFun Electronics и участники проекта. CC BY-SA 4.0
+https://github.com/sparkfun/Fritzing_Parts/tree/71b17bbea66f92123f0a39dcf6f8c9ae566e31d1
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Размеры, распиновка и подписи из сторонних файлов могут содержать ошибки. Уточните модель и ревизию по техническому описанию производителя.
+
+KiCad Library Team и участники проекта KiCad. Библиотеки символов и посадочных мест версии 10.0.0.
+https://gitlab.com/kicad/libraries/kicad-symbols/-/tree/10.0.0
+https://gitlab.com/kicad/libraries/kicad-footprints/-/tree/10.0.0
+https://www.kicad.org/libraries/license/
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Изменённая выборка kicad.gz распространяется на условиях CC BY-SA 4.0 с исключением для разработанных устройств. Полный текст условий библиотек находится в файле KiCad-LICENSE.md в этой папке. Названия библиотек и деталей сохранены. Извлечены обозначения, описания, номера и названия выводов, сверления, размеры, частичная графика шелкографии. Координаты приведены к центру. Сложные формы упрощены. Профили симуляции и приблизительные трёхмерные формы подготовлены в VoltLab. KiCad не проверял эти изменения.
