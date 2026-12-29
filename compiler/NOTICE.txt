@@ -1,0 +1,31 @@
+VoltLab browser toolchain
+
+The compiler and binutils are fetched directly from the published npm package
+@horang-corp/avr-gcc-wasm 0.2.0. Their publisher's notices are available at
+https://cdn.jsdelivr.net/npm/@horang-corp/avr-gcc-wasm@0.2.0/THIRD_PARTY_NOTICES.md
+GCC and binutils (GPL 3 or later). https://github.com/horang-corp/avr-gcc-wasm
+The browser checks each downloaded module against a pinned digest.
+
+Arduino AVR Boards 1.8.8 (Arduino core, libraries and board definitions)
+https://github.com/arduino/ArduinoCore-avr/tree/1.8.8
+ATtiny board definitions 1.0.2 by David A. Mellis
+https://github.com/damellis/attiny
+AVR platform headers and runtime libraries from Arduino's toolchain
+7.3.0-atmel3.6.1-arduino7, avr-libc 2.0.0 and libgcc. Only debug information
+has been removed from the libgcc runtime used to link sketches.
+https://github.com/arduino/toolchain-avr
+https://avrdudes.github.io/avr-libc/
+https://www.gnu.org/licenses/gcc-exception-3.1.html
+
+Sources of the core, variants and Arduino libraries used to generate
+platform.a are provided with the original copyright notices and available
+license files. Each library remains under its respective terms. Rebuild the
+platform archive using the accompanying scripts, Node.js, fflate and these
+Arduino packages in the local .tools directory. Arduino sketches run in
+the simulator, never on this server. You may build and relink with your
+own copy of the core or libraries.
+
+Inputs and source code of core and libraries: sources-ab2aa41f5b2a64fb.zip
+
+Alternate toolchain download from the publisher at the same pinned version:
+https://github.com/horang-corp/avr-gcc-wasm/tree/e3a563f765b041623734991125d5640c7e56053e
