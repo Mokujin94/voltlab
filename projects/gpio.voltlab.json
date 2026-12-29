@@ -1,0 +1,426 @@
+{
+  "version": 1,
+  "title": "STM32 · скетч выводов",
+  "parts": [
+    {
+      "id": "0",
+      "type": "source",
+      "x": -38,
+      "y": 0,
+      "z": -8,
+      "rot": 0,
+      "values": {
+        "volts": 3.3,
+        "limit": 2000,
+        "enabled": 1,
+        "ir": 80,
+        "cc": 0
+      }
+    },
+    {
+      "padNames": [
+        [
+          "VBAT",
+          "1"
+        ],
+        [
+          "PC13",
+          "2"
+        ],
+        [
+          "PC14",
+          "3"
+        ],
+        [
+          "PC15",
+          "4"
+        ],
+        [
+          "PD0",
+          "5"
+        ],
+        [
+          "PD1",
+          "6"
+        ],
+        [
+          "NRST",
+          "7"
+        ],
+        [
+          "VSSA",
+          "8"
+        ],
+        [
+          "VDDA",
+          "9"
+        ],
+        [
+          "PA0",
+          "10"
+        ],
+        [
+          "PA1",
+          "11"
+        ],
+        [
+          "PA2",
+          "12"
+        ],
+        [
+          "PA3",
+          "13"
+        ],
+        [
+          "PA4",
+          "14"
+        ],
+        [
+          "PA5",
+          "15"
+        ],
+        [
+          "PA6",
+          "16"
+        ],
+        [
+          "PA7",
+          "17"
+        ],
+        [
+          "PB0",
+          "18"
+        ],
+        [
+          "PB1",
+          "19"
+        ],
+        [
+          "PB2",
+          "20"
+        ],
+        [
+          "PB10",
+          "21"
+        ],
+        [
+          "PB11",
+          "22"
+        ],
+        [
+          "VSS",
+          "23"
+        ],
+        [
+          "VDD",
+          "24"
+        ],
+        [
+          "PB12",
+          "25"
+        ],
+        [
+          "PB13",
+          "26"
+        ],
+        [
+          "PB14",
+          "27"
+        ],
+        [
+          "PB15",
+          "28"
+        ],
+        [
+          "PA8",
+          "29"
+        ],
+        [
+          "PA9",
+          "30"
+        ],
+        [
+          "PA10",
+          "31"
+        ],
+        [
+          "PA11",
+          "32"
+        ],
+        [
+          "PA12",
+          "33"
+        ],
+        [
+          "PA13",
+          "34"
+        ],
+        [
+          "P35",
+          "35"
+        ],
+        [
+          "P36",
+          "36"
+        ],
+        [
+          "PA14",
+          "37"
+        ],
+        [
+          "PA15",
+          "38"
+        ],
+        [
+          "PB3",
+          "39"
+        ],
+        [
+          "PB4",
+          "40"
+        ],
+        [
+          "PB5",
+          "41"
+        ],
+        [
+          "PB6",
+          "42"
+        ],
+        [
+          "PB7",
+          "43"
+        ],
+        [
+          "BOOT0",
+          "44"
+        ],
+        [
+          "PB8",
+          "45"
+        ],
+        [
+          "PB9",
+          "46"
+        ],
+        [
+          "P47",
+          "47"
+        ],
+        [
+          "P48",
+          "48"
+        ]
+      ],
+      "id": "1",
+      "type": "lib-ki-1ozydni-1iwxw7s",
+      "x": -5,
+      "y": 0,
+      "z": -4,
+      "rot": 0,
+      "values": {
+        "minSupply": 1.8,
+        "maxSupply": 3.6,
+        "idleMa": 5,
+        "insulation": 10,
+        "stray": 5
+      },
+      "pinSketch": "// VoltLab pin sketch. Simulated 10-bit ADC and 8-bit PWM.\n// Uses the names on the STM32F103C8Tx package.\nconst int levelPin = PA0;\nconst int greenPin = PA1;\nconst int stopPin = PB0;\nconst int redPin = PB1;\n\nvoid setup() {\n  pinMode(levelPin, INPUT);\n  pinMode(stopPin, INPUT_PULLUP);\n  pinMode(greenPin, OUTPUT);\n  pinMode(redPin, OUTPUT);\n  Serial.begin(115200);\n  Serial.println(\"GPIO ready\");\n}\n\nvoid loop() {\n  int level = analogRead(levelPin);\n  bool held = digitalRead(stopPin) == LOW;\n  int duty = held ? 0 : map(level, 0, 1023, 0, 255);\n  analogWrite(greenPin, duty);\n  digitalWrite(redPin, held);\n  Serial.print(\"ADC \");\n  Serial.print(level);\n  Serial.print(\"  PWM \");\n  Serial.print(duty);\n  if (held) Serial.println(\"  STOP\");\n  else Serial.println(\"  RUN\");\n  delay(50);\n}\n"
+    },
+    {
+      "id": "2",
+      "type": "pot",
+      "name": "Уровень",
+      "x": -24,
+      "y": 0,
+      "z": 23,
+      "rot": 180,
+      "values": {
+        "value": 70,
+        "ohms": 10000,
+        "taper": 0
+      }
+    },
+    {
+      "id": "3",
+      "type": "button",
+      "name": "Стоп",
+      "x": 7,
+      "y": 0,
+      "z": 22,
+      "rot": 0,
+      "values": {
+        "press": 0
+      }
+    },
+    {
+      "id": "4",
+      "type": "resistor",
+      "x": 17,
+      "y": 0,
+      "z": 3,
+      "rot": 0,
+      "values": {
+        "ohms": 220,
+        "power": 0.25
+      }
+    },
+    {
+      "id": "5",
+      "type": "green",
+      "name": "Работа",
+      "x": 35,
+      "y": 0,
+      "z": 3,
+      "rot": 0,
+      "values": {
+        "vf": 2.2,
+        "limit": 20
+      }
+    },
+    {
+      "id": "6",
+      "type": "resistor",
+      "x": 17,
+      "y": 0,
+      "z": -14,
+      "rot": 0,
+      "values": {
+        "ohms": 220,
+        "power": 0.25
+      }
+    },
+    {
+      "id": "7",
+      "type": "led",
+      "name": "Стоп",
+      "x": 35,
+      "y": 0,
+      "z": -14,
+      "rot": 0,
+      "values": {
+        "vf": 2,
+        "limit": 20
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "wire0",
+      "a": "0:+",
+      "b": "1:VDD",
+      "lift": 11,
+      "style": "dupont",
+      "color": "#ed3947"
+    },
+    {
+      "id": "wire1",
+      "a": "0:-",
+      "b": "1:VSS",
+      "lift": 6,
+      "style": "dupont",
+      "color": "#303543"
+    },
+    {
+      "id": "wire2",
+      "a": "0:+",
+      "b": "2:2",
+      "lift": 9,
+      "style": "dupont",
+      "color": "#ed3947"
+    },
+    {
+      "id": "wire3",
+      "a": "0:-",
+      "b": "2:1",
+      "lift": 5,
+      "style": "dupont",
+      "color": "#303543"
+    },
+    {
+      "id": "wire4",
+      "a": "2:W",
+      "b": "1:PA0",
+      "lift": 11,
+      "style": "dupont",
+      "color": "#f4c417"
+    },
+    {
+      "id": "wire5",
+      "a": "3:1",
+      "b": "1:PB0",
+      "lift": 5,
+      "style": "dupont",
+      "color": "#3265eb"
+    },
+    {
+      "id": "wire6",
+      "a": "3:2",
+      "b": "1:VSS",
+      "lift": 7,
+      "style": "dupont",
+      "color": "#303543"
+    },
+    {
+      "id": "wire7",
+      "a": "1:PA1",
+      "b": "4:1",
+      "lift": 14,
+      "style": "dupont",
+      "color": "#1eb576"
+    },
+    {
+      "id": "wire8",
+      "a": "4:2",
+      "b": "5:A",
+      "lift": 7,
+      "style": "dupont",
+      "color": "#1eb576"
+    },
+    {
+      "id": "wire9",
+      "a": "5:K",
+      "b": "3:2",
+      "lift": 6,
+      "style": "dupont",
+      "color": "#303543"
+    },
+    {
+      "id": "wire10",
+      "a": "1:PB1",
+      "b": "6:1",
+      "lift": 7,
+      "style": "dupont",
+      "color": "#ff952b"
+    },
+    {
+      "id": "wire11",
+      "a": "6:2",
+      "b": "7:A",
+      "lift": 7,
+      "style": "dupont",
+      "color": "#ff952b"
+    },
+    {
+      "id": "wire12",
+      "a": "7:K",
+      "b": "5:K",
+      "lift": 6,
+      "style": "dupont",
+      "color": "#303543"
+    }
+  ],
+  "programs": {},
+  "tracks": [],
+  "mods": [],
+  "box": {
+    "width": 120,
+    "height": 40,
+    "depth": 85,
+    "wall": 2,
+    "radius": 5,
+    "clearance": 0.3,
+    "color": "#7266ee",
+    "cuts": []
+  }
+}
