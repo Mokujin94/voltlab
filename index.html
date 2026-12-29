@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <link rel="icon" type="image/svg+xml" href="/voltlab/mark.svg" />
+    <meta
+      name="description"
+      content="Build electronic circuits in 3D, run Arduino sketches on virtual boards and design enclosures for 3D printing in VoltLab."
+    />
+    <title>VoltLab — 3D Electronics Lab</title>
+    <script>
+      // Resolve before any modules run so even the loading screen has the right language.
+      ;(() => {
+        const url = new URL(location.href)
+        const requested = url.searchParams.get('lang')
+        const explicit = requested === 'ru' || requested === 'en'
+        let pref
+        try {
+          pref =
+            document.cookie.match(/(?:^|; *)vl-lang=(ru|en)(?:;|$)/)?.[1] || localStorage.getItem('vl-lang')
+        } catch {}
+        const lang = explicit ? requested : pref === 'ru' ? 'ru' : 'en'
+        if (explicit) {
+          try {
+            localStorage.setItem('vl-lang', lang)
+          } catch {}
+          try {
+            document.cookie =
+              'vl-lang=' +
+              lang +
+              '; Path=/; Max-Age=31536000; SameSite=Lax' +
+              (location.protocol === 'https:' ? '; Secure' : '')
+            if (document.cookie.includes('vl-lang=' + lang) || localStorage.getItem('vl-lang') === lang) {
+              url.searchParams.delete('lang')
+              history.replaceState(history.state, '', url)
+            }
+          } catch {}
+        }
+        document.documentElement.lang = lang
+        try {
+          const theme = JSON.parse(localStorage.getItem('vl-studio-v1') || '{}').theme
+          if (
+            theme === 'dark' ||
+            (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+          ) {
+            document.documentElement.dataset.theme = 'dark'
+            document.querySelector('meta[name="theme-color"]').content = '#11131b'
+          }
+        } catch {}
+        // Only recover a failed entry script during boot. Never refresh an
+        // open workshop if a thumbnail or a lazy editor fails to download.
+        window.addEventListener(
+          'error',
+          function (event) {
+            const script = event.target
+            if (
+              !(script instanceof HTMLScriptElement) ||
+              script.type !== 'module' ||
+              !/\/assets\/index-[\w-]+\.js$/.test(new URL(script.src).pathname)
+            )
+              return
+            const boot = document.getElementById('vl-boot')
+            if (!boot) return
+            try {
+              const key = 'vl-boot-retry'
+              if (Date.now() - Number(sessionStorage.getItem(key)) > 60000) {
+                sessionStorage.setItem(key, String(Date.now()))
+                setTimeout(() => {
+                  if (document.getElementById('vl-boot')) location.reload()
+                }, 650)
+                return
+              }
+            } catch {}
+            boot.textContent =
+              lang === 'ru' ? 'Не удалось загрузить мастерскую.' : 'Could not load the workshop.'
+            const retry = document.createElement('button')
+            retry.type = 'button'
+            retry.textContent = lang === 'ru' ? 'Повторить' : 'Retry'
+            retry.onclick = () => location.reload()
+            boot.nextElementSibling?.replaceWith(retry)
+          },
+          true,
+        )
+        if (lang === 'ru') {
+          document.title = 'VoltLab — 3D-мастерская'
+          document.querySelector('meta[name="description"]').content =
+            'Собирайте схемы из электронных компонентов в 3D, запускайте виртуальные платы Arduino и проектируйте корпуса для печати в VoltLab.'
+        }
+      })()
+    </script>
+    <style>
+      .vl-loading {
+        background: radial-gradient(ellipse at 50% 45%, #fff, #f1f2fa);
+        color: #37344c;
+      }
+      html[data-theme='dark'] .vl-loading {
+        background: radial-gradient(ellipse at 50% 45%, #23273b, #11131b);
+        color: #e6e8ff;
+      }
+      .vl-loading img {
+        filter: drop-shadow(0 6px 14px #6747e849);
+      }
+      .vl-loading #vl-boot {
+        font-size: 14px;
+        opacity: 0.78;
+      }
+      html[lang='en'] .vl-loading [lang='ru'],
+      html[lang='ru'] .vl-loading [lang='en'] {
+        display: none;
+      }
+    </style>
+    <script type="module" crossorigin src="/voltlab/assets/index-BIY3f0nI.js"></script>
+    <link rel="modulepreload" crossorigin href="/voltlab/assets/icons-Du0EXX5Q.js">
+    <link rel="modulepreload" crossorigin href="/voltlab/assets/react-CsdbR6bu.js">
+    <link rel="modulepreload" crossorigin href="/voltlab/assets/compression-lQltxJJ9.js">
+    <link rel="modulepreload" crossorigin href="/voltlab/assets/three-ZbyVQhWV.js">
+    <link rel="modulepreload" crossorigin href="/voltlab/assets/validation-C1WHFUaX.js">
+    <link rel="stylesheet" crossorigin href="/voltlab/assets/index-CczVm6qE.css">
+  </head>
+  <body style="margin: 0">
+    <div id="root">
+      <div
+        style="
+          font:
+            15px system-ui,
+            sans-serif;
+          display: grid;
+          align-content: center;
+          justify-items: center;
+          gap: 14px;
+          min-height: 100dvh;
+        "
+        role="status"
+        class="vl-loading"
+      >
+        <img src="/voltlab/mark.svg" width="56" height="56" alt="" />
+        <strong style="font-size: 26px; letter-spacing: -0.04em">VoltLab</strong>
+        <span id="vl-boot"
+          ><span lang="en">Loading the 3D lab and component catalog…</span
+          ><span lang="ru">Загружаем 3D-мастерскую и каталог…</span></span
+        >
+        <progress style="width: 166px; accent-color: #6747e8" aria-labelledby="vl-boot"></progress>
+        <noscript>Enable JavaScript to use VoltLab.</noscript>
+      </div>
+    </div>
+  </body>
+</html>
